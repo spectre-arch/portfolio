@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aryan Singh</title>
+  <meta name="description" content="Aryan Singh, student at Newton School of Technology." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --text: #1c1c1c;
+      --muted: #5f5f5f;
+      --line: #e3e1dc;
+      --accent: #c0392b;
+      --card: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 17px;
+    }
+
+    a { color: inherit; }
+    ul { list-style: none; }
+
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Nav ---------- */
+    header {
+      position: sticky; top: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      z-index: 10;
+    }
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      height: 64px;
+    }
+    .logo { font-weight: 600; text-decoration: none; }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 15px; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.resume-link { color: var(--accent); font-weight: 500; }
+    .menu-btn {
+      display: none; background: none; border: 1px solid var(--line);
+      padding: 6px 12px; border-radius: 6px; font: inherit; font-size: 14px; cursor: pointer;
+    }
+
+    /* ---------- Intro ---------- */
+    .intro { padding: 96px 0 72px; }
+    .intro h1 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: clamp(40px, 7vw, 60px);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .intro p { color: var(--muted); max-width: 580px; font-size: 19px; }
+    .intro p strong { color: var(--text); font-weight: 500; }
+    .intro-links { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      border: 1px solid var(--text);
+    }
+    .btn.dark { background: var(--text); color: var(--bg); }
+    .btn.dark:hover { background: #000; }
+    .btn.light:hover { background: #f0eee9; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 64px 0; border-top: 1px solid var(--line); }
+    h2 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 28px;
+      margin-bottom: 28px;
+    }
+    .about p { color: var(--muted); margin-bottom: 16px; max-width: 640px; }
+
+    .facts { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+    .fact { border-left: 3px solid var(--accent); padding-left: 14px; }
+    .fact span { display: block; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* ---------- Projects ---------- */
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .filter {
+      background: none; border: 1px solid var(--line); border-radius: 6px;
+      padding: 6px 14px; font: inherit; font-size: 14px; color: var(--muted); cursor: pointer;
+    }
+    .filter:hover { border-color: var(--text); color: var(--text); }
+    .filter.active { background: var(--text); border-color: var(--text); color: var(--bg); }
+
+    .project {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .project.hide { display: none; }
+    .project-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+    .project h3 { font-size: 19px; font-weight: 600; }
+    .status { font-size: 13px; color: var(--muted); }
+    .status.live { color: #1e7e34; }
+    .project p { color: var(--muted); font-size: 16px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .tags li { font-size: 13px; background: #f1efea; padding: 3px 10px; border-radius: 4px; color: #444; }
+    .project a.visit { display: inline-block; margin-top: 14px; color: var(--accent); font-weight: 500; font-size: 15px; }
+
+    /* ---------- Skills ---------- */
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 28px; }
+    .skills h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+    .skills li { color: var(--muted); font-size: 16px; padding: 2px 0; }
+
+    /* ---------- Contact ---------- */
+    .contact p { color: var(--muted); margin-bottom: 20px; }
+    .contact-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .contact-links a { color: var(--accent); font-weight: 500; }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 14px; }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .menu-btn { display: block; }
+      .nav-links {
+        display: none;
+        position: absolute; top: 64px; left: 0; right: 0;
+        flex-direction: column; gap: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 14px 24px; border-top: 1px solid var(--line); }
+      .intro { padding: 64px 0 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap nav">
+      <a href="#top" class="logo">Aryan Singh</a>
+      <button class="menu-btn" id="menuBtn">Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="resume.pdf" target="_blank" rel="noopener" class="resume-link">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <div class="intro">
+      <h1>Hi, I'm Aryan Singh.</h1>
+      <p>
+        I'm a student at <strong>Newton School of Technology</strong>. I like building
+        things: websites, small AI tools and hardware projects.
+      </p>
+      <div class="intro-links">
+        <a href="#projects" class="btn dark">View projects</a>
+        <a href="resume.pdf" target="_blank" rel="noopener" class="btn light">Resume</a>
+        <a href="#contact" class="btn light">Contact me</a>
+      </div>
+    </div>
+
+    <section class="about" id="about">
+      <h2>About</h2>
+      <p>
+        I'm in my first year at Newton School of Technology. I learn best by making things,
+        so most of what I know comes from projects: building them, breaking them and
+        working out how each part fits together.
+      </p>
+      <p>
+        These days I'm mostly working on AI, web development and electronics.
+      </p>
+      <div class="facts">
+        <div class="fact"><span>College</span>Newton School of Technology</div>
+        <div class="fact"><span>Year</span>1st year</div>
+        <div class="fact"><span>Interests</span>AI, Web, Hardware</div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="ai">AI</button>
+        <button class="filter" data-filter="web">Web</button>
+        <button class="filter" data-filter="hardware">Hardware</button>
+        <button class="filter" data-filter="other">Other</button>
+      </div>
+
+      <article class="project" data-cat="ai web">
+        <div class="project-head">
+          <h3>Find and Back AI</h3>
+          <span class="status live">Live</span>
+        </div>
+        <p>
+          A lost-and-found website. The person who lost something and the person who found it
+          both upload photos, and an AI model (Google SigLIP) matches them. It has a map for
+          marking where the item was lost, Google sign-in, and a chat so the owner and finder can
+          arrange to meet without sharing their emails.
+        </p>
+        <ul class="tags"><li>JavaScript</li><li>Supabase</li><li>SigLIP</li><li>Cloudflare Pages</li><li>Oracle Cloud</li></ul>
+        <a class="visit" href="https://find-and-back-ai.findback-nst.workers.dev" target="_blank" rel="noopener">Visit site →</a>
+      </article>
+
+      <article class="project" data-cat="hardware ai">
+        <div class="project-head">
+          <h3>Pocket AI Display</h3>
+          <span class="status">In progress</span>
+        </div>
+        <p>
+          A small, cheap display built on an ESP32. It talks to an AI through a cloud API and
+          can also show images.
+        </p>
+        <ul class="tags"><li>ESP32</li><li>C++</li><li>Cloud API</li></ul>
+      </article>
+
+      <article class="project" data-cat="hardware">
+        <div class="project-head">
+          <h3>Conveyor Diverter Gate</h3>
+          <span class="status">In progress</span>
+        </div>
+        <p>
+          A physics project: a hinged gate, moved by a linkage, that sends items on a conveyor
+          down a different path. It includes a working model, an online simulation, a poster
+          and a presentation.
+        </p>
+        <ul class="tags"><li>Mechanisms</li><li>Electronics</li><li>Simulation</li></ul>
+      </article>
+
+      <article class="project" data-cat="ai other">
+        <div class="project-head">
+          <h3>WorldQuant BRAIN Alphas</h3>
+          <span class="status">Done</span>
+        </div>
+        <p>
+          Trading signals ("alphas") built on WorldQuant BRAIN, including one that combines a
+          short-term reversal signal with a company-value signal and passed all the
+          submission checks.
+        </p>
+        <ul class="tags"><li>Quant</li><li>Fast Expressions</li><li>Data</li></ul>
+      </article>
+
+      <article class="project" data-cat="web other">
+        <div class="project-head">
+          <h3>Open source: exercism-awk</h3>
+          <span class="status">Ongoing</span>
+        </div>
+        <p>
+          Course contributions to the nst-org/exercism-awk repository, working through
+          assigned GitHub issues round by round.
+        </p>
+        <ul class="tags"><li>AWK</li><li>Git</li><li>GitHub</li></ul>
+      </article>
+
+      <article class="project" data-cat="ai hardware">
+        <div class="project-head">
+          <h3>Speech BCI</h3>
+          <span class="status">Exploring</span>
+        </div>
+        <p>
+          An idea for a brain-computer interface that turns brain signals into the words a
+          paralysed person is trying to say. Right now I'm learning the neuroscience and
+          machine learning behind it.
+        </p>
+        <ul class="tags"><li>Neuroscience</li><li>ML</li><li>Signal processing</li></ul>
+      </article>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div>
+          <h3>Languages</h3>
+          <ul><li>HTML &amp; CSS</li><li>JavaScript</li><li>Python</li><li>C++</li><li>AWK</li></ul>
+        </div>
+        <div>
+          <h3>Web &amp; Cloud</h3>
+          <ul><li>Supabase</li><li>Cloudflare Pages</li><li>Oracle Cloud</li><li>REST APIs</li></ul>
+        </div>
+        <div>
+          <h3>AI</h3>
+          <ul><li>Image matching (SigLIP)</li><li>LLM APIs</li></ul>
+        </div>
+        <div>
+          <h3>Tools &amp; Hardware</h3>
+          <ul><li>Git &amp; GitHub</li><li>Linux terminal</li><li>ESP32</li><li>Raspberry Pi</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>Contact</h2>
+      <p>If you'd like to work on something together or just talk, feel free to reach out.</p>
+      <div class="contact-links">
+        <!-- Replace with your real email and LinkedIn -->
+        <a href="mailto:your.email@example.com">Email</a>
+        <a href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        <a href="https://github.com/spectre-arch" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="year"></span> Aryan Singh</div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach((a) =>
+      a.addEventListener("click", () => navLinks.classList.remove("open"))
+    );
+
+    // Project filters
+    const filters = document.querySelectorAll(".filter");
+    const projects = document.querySelectorAll(".project");
+    filters.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filters.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const f = btn.dataset.filter;
+        projects.forEach((p) => {
+          const show = f === "all" || p.dataset.cat.split(" ").includes(f);
+          p.classList.toggle("hide", !show);
+        });
+      });
+    });
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
